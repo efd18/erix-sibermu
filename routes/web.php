@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,4 +20,10 @@ Route::post('/logout', [LoginController::class, 'destroy'])
 Route::view('/dashboard', 'dashboard')
     ->middleware('auth')
     ->name('dashboard');
+    
+Route::get('/register', [RegisterController::class, 'create'])
+    ->name('register');
+
+Route::post('/register', [RegisterController::class, 'store'])
+    ->name('register.store');
     

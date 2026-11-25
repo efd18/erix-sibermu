@@ -23,6 +23,16 @@ class LoginController extends Controller
                 ->onlyInput('email');
         }
 
+        if (Auth::user()->status !== 'approved') {
+            Auth::logout();
+
+            return back()
+                ->withErrors([
+                    'email' => 'Akun kamu masih menunggu persetujuan admin, Harap untuk menunggu!',
+                ])
+                ->onlyInput('email');
+        }
+
         $request->session()->regenerate();
 
         return redirect()->intended('/dashboard');

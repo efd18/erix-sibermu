@@ -38,7 +38,7 @@ Kata sandi: Admin1234
     php artisan key:generate
     ```
 
-4. Pastikan server MySQL berjalan dan database yang namanya sesuai dengan DB_DATABASE di .env sudah dibuat. Sesuaikan nilai DB_* di .env jika konfigurasi MySQL kamu berbeda.
+4. Pastikan server MySQL berjalan dan Buat database MySQL bernama erix_sibermu. Jika menggunakan nama lain, sesuaikan nilai DB_DATABASE di file .env.
 
 5. Buat tabel dan akun demo
 

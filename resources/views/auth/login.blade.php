@@ -30,6 +30,12 @@
                             Masuk sebagai pengelola
                         </p>
 
+                        @if (session('status'))
+                            <div class="alert alert-success" role="alert">
+                                {{ session('status') }}
+                            </div>
+                        @endif
+
                         <form method="POST" action="{{ route('login.authenticate') }}" class="text-start">
                             @csrf
 
@@ -67,6 +73,12 @@
                                 Masuk
                             </button>
                         </form>
+
+                        <p class="text-center mt-4 mb-0">
+                            Kamu punya cemilan atau makanan untuk menemani kebersamaan di Kopi Rakyat..?
+                            Titip jual aja, yook
+                            <a href="{{ route('register') }}">Daftar disini!</a>
+                        </p>
                     </div>
                 </div>
             </div>
