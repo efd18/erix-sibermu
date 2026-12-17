@@ -51,7 +51,23 @@
                     <a href="/#menu" class="btn btn-primary">Kelola Menu</a>
                 </div>
             </div>
-        </div>
+    </div>
+
+            @if (auth()->user()->role === 'admin')
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Persetujuan UMKM</h5>
+                            <p class="card-text">
+                                Tinjau pendaftaran UMKM yang ingin menitipkan Produk.
+                            </p>
+                            <a
+                                href="{{ route('admin.umkm-approvals.index') }}"
+                                class="btn btn-primary">Lihat Pendaftar</a>
+                        </div>
+                    </div>
+                </div>
+            @endif
 
         <div class="col-md-4">
             <div class="card h-100 border-0 shadow-sm">

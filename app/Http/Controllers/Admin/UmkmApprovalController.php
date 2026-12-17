@@ -18,4 +18,28 @@ class UmkmApprovalController extends Controller
 
         return view('admin.umkm-approvals.index', compact('pendingUmkm'));
     }
+    
+    public function approve(User $user)
+    {
+        abort_unless(auth()->user()->role === 'admin', 403);
+        abort_unless($user->role === 'umkm' && $user->status === 'pending', 404);
+
+        $user->update(['status' => 'approved']);
+
+        return redirect()
+            ->route('admin.umkm-approvals.index')
+            ->with('status', 'UMKM Berhasil disetujui.');
+    }
+
+    public function reject(User $user)
+    {
+        abort_unless(auth()->user()->role === 'admin', 403);
+        abort_unless($user->role === 'umkm' && $user->status === 'pending', 404);
+
+        $user->update(['status' => 'rejected']);
+
+        return redirect()
+            ->route('admin.umkm-approvals.index')
+            ->with('status', 'Pendaftaran UMKM ditolak.');
+    }
 }
